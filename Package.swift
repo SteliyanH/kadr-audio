@@ -25,7 +25,11 @@ let package = Package(
         .library(name: "KadrAudio", targets: ["KadrAudio"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/SteliyanH/kadr.git", from: "1.0.0"),
+        // Below 1.5: kadr 1.5 takes Loudness, LoudnessMeasurement, AudioFile,
+        // AudioFileInfo, AudioFileError and AudioTrack.normalized(from:to:) into core,
+        // and with both modules imported those names would be ambiguous. kadr-audio
+        // 0.8 aliases them to kadr's and requires 1.5.
+        .package(url: "https://github.com/SteliyanH/kadr.git", "1.0.0"..<"1.5.0"),
     ],
     targets: [
         .target(
