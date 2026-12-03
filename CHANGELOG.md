@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+Requires kadr 1.5.
+
+### Changed
+
+- **Loudness and audio-file checks moved into kadr 1.5.** `Loudness`,
+  `LoudnessMeasurement`, `AudioFile`, `AudioFileInfo` and `AudioFileError` are
+  now deprecated aliases of kadr's types, and `AudioTrack.normalized(from:to:)`
+  comes from kadr. The API is the same, so code keeps compiling, with a
+  deprecation warning, and importing both modules isn't ambiguous: the aliases
+  name kadr's very types. kadr's version designs its K-weighting for each sample
+  rate (this package used the 48 kHz filters at every rate, which reads a 1 kHz
+  tone at 44.1 kHz 0.21 dB loud, outside EBU Tech 3341's ±0.1 dB) and streams
+  the file instead of holding every sample. The aliases go in 0.9.
+
 ## [0.7.3] - 2026-12-03
 
 ### Changed

@@ -62,7 +62,7 @@ func readmeSnippet4() async throws {
     _ = take
 }
 
-// README.md:90
+// README.md:98
 @MainActor
 func readmeSnippet5() async throws {
     let measured = try await Loudness.measure(url: musicURL)
@@ -71,7 +71,7 @@ func readmeSnippet5() async throws {
     _ = track
 }
 
-// README.md:107
+// README.md:115
 @MainActor
 func readmeSnippet6() async throws {
     let track = try await AudioFile.audioTrack(for: pickedURL)
@@ -80,7 +80,7 @@ func readmeSnippet6() async throws {
     _ = track
 }
 
-// README.md:117
+// README.md:125
 @MainActor
 func readmeSnippet7() async throws {
     if AudioSession.recordingWouldCapturePlayback {
