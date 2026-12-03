@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-03
+
+### Changed
+
+- **Requires kadr below 1.5.** kadr 1.5 moves `Loudness`, `LoudnessMeasurement`,
+  `AudioFile`, `AudioFileInfo`, `AudioFileError` and
+  `AudioTrack.normalized(from:to:)` into kadr itself. With kadr 1.5 and this
+  package imported in one file, those names would be ambiguous and the file
+  wouldn't compile. Capping kadr makes the package manager say so instead. To use
+  kadr 1.5, move to kadr-audio 0.8, which keeps these names as aliases of kadr's.
+
 ## [0.7.2] - 2026-11-27
 
 ### Changed
