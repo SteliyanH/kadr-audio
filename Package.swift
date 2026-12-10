@@ -25,9 +25,8 @@ let package = Package(
         .library(name: "KadrAudio", targets: ["KadrAudio"]),
     ],
     dependencies: [
-        // Until kadr 1.5 is released: this version aliases its loudness names to
-        // kadr's. Switch to from: "1.5.0" before releasing.
-        .package(url: "https://github.com/SteliyanH/kadr.git", branch: "develop"),
+        // kadr 1.5 owns the loudness and audio-file types this package aliases.
+        .package(url: "https://github.com/SteliyanH/kadr.git", from: "1.5.0"),
     ],
     targets: [
         .target(

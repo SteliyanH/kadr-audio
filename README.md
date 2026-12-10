@@ -133,10 +133,10 @@ if AudioSession.recordingWouldCapturePlayback {
 
 <!-- readme-snippets: skip -->
 ```swift
-.package(url: "https://github.com/SteliyanH/kadr-audio.git", .upToNextMinor(from: "0.7.3")),
+.package(url: "https://github.com/SteliyanH/kadr-audio.git", .upToNextMinor(from: "0.8.0")),
 ```
 
-Add `KadrAudio` to your target's dependencies. `Kadr` is pulled in transitively — any 1.x from 1.0.0.
+Add `KadrAudio` to your target's dependencies. `Kadr` is pulled in transitively — any 1.x from 1.5.0.
 
 > **Use `.upToNextMinor`, not `from:`.** `from:` means `.upToNextMajor`, and SwiftPM does not special-case `0.x` — so `from: "0.7.0"` would accept every future 0.x release including breaking ones.
 
