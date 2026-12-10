@@ -1,13 +1,13 @@
 {
-  "originHash" : "c035bca08d1247b7cb17060f95bef13f74224f4cb2c5a3d329fac6180b3197ba",
+  "originHash" : "d8d7e1788ea9a91c15db835219f8e5f6dcfeefc1099d9021205759421e707964",
   "pins" : [
     {
       "identity" : "kadr",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SteliyanH/kadr.git",
       "state" : {
-        "revision" : "9a64f23b0b6a8949c5330e57f440e8216edd7878",
-        "version" : "1.4.0"
+        "revision" : "7251bd1419bef8ec422961d16087ce547b55ca22",
+        "version" : "1.5.0"
       }
     }
   ],

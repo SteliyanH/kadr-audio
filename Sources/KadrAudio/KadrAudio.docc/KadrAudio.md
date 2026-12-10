@@ -50,13 +50,8 @@ latency measured when recording began.
 - ``RecordingLatency``
 - ``VoiceoverError``
 
-### Loudness
+### Moved into kadr 1.5
 
-- ``Loudness``
-- ``LoudnessMeasurement``
-
-### Files
-
-- ``AudioFile``
-- ``AudioFileInfo``
-- ``AudioFileError``
+`Loudness`, `LoudnessMeasurement`, `AudioFile`, `AudioFileInfo` and
+`AudioFileError` are deprecated aliases of kadr's types, which have the same API.
+They go in 0.9.

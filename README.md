@@ -83,7 +83,15 @@ Measured at `start()` rather than at construction, because plugging in AirPods b
 
 **Required Info.plist key:** `NSMicrophoneUsageDescription`.
 
-## Loudness
+## Loudness, now in kadr
+
+> **Moved into kadr 1.5.** `Loudness`, `LoudnessMeasurement`, `AudioFile`,
+> `AudioFileInfo`, `AudioFileError` and `AudioTrack.normalized(from:to:)` are part
+> of kadr itself now, with the same API. kadr's version designs its filters for
+> each sample rate (this package used the 48 kHz ones everywhere, which reads
+> 44.1 kHz audio about 0.2 dB loud) and streams the file instead of holding every
+> sample. The names here are deprecated aliases of kadr's, so existing code keeps
+> compiling with a warning; they go in 0.9.
 
 Every social platform normalises on upload — Instagram, TikTok and YouTube all target roughly **−14 LUFS**. A composition mixed by ear is re-levelled *after* publishing, usually downward and unevenly across clips mixed at different times. Measuring first is the only way to control what the platform does rather than discover it.
 
@@ -92,9 +100,9 @@ let measured = try await Loudness.measure(url: musicURL)
 let track = AudioTrack(url: musicURL).normalized(from: measured, to: .social)
 ```
 
-`measure(url:)` reads every sample, so it costs about what decoding the file costs. Measure once and keep the result — that is why `normalized(from:to:)` takes a measurement rather than making one. `Loudness.integrated(samples:sampleRate:channels:)` is the pure arithmetic underneath, if you already have samples.
+`measure(url:)` reads every sample, in chunks, so it costs about what decoding the file costs. Measure once and keep the result — that is why `normalized(from:to:)` takes a measurement rather than making one. `Loudness.integrated(samples:sampleRate:channels:)` is the pure arithmetic underneath, if you already have samples.
 
-Implemented per **ITU-R BS.1770-4**: K-weighting, 400 ms blocks at 75% overlap, absolute gate at −70 LUFS and a relative gate 10 LU below.
+Implemented per **ITU-R BS.1770-4**: K-weighting, 400 ms blocks at 75% overlap, absolute gate at −70 LUFS and a relative gate 10 LU below, and checked against EBU Tech 3341's conformance signals.
 
 `Loudness.integrated` takes samples rather than a URL on purpose — it is pure arithmetic, so it is testable anywhere, and the caller decides when to pay for reading a five-minute file.
 
@@ -125,10 +133,10 @@ if AudioSession.recordingWouldCapturePlayback {
 
 <!-- readme-snippets: skip -->
 ```swift
-.package(url: "https://github.com/SteliyanH/kadr-audio.git", .upToNextMinor(from: "0.7.3")),
+.package(url: "https://github.com/SteliyanH/kadr-audio.git", .upToNextMinor(from: "0.8.0")),
 ```
 
-Add `KadrAudio` to your target's dependencies. `Kadr` is pulled in transitively — any 1.x from 1.0.0.
+Add `KadrAudio` to your target's dependencies. `Kadr` is pulled in transitively — any 1.x from 1.5.0.
 
 > **Use `.upToNextMinor`, not `from:`.** `from:` means `.upToNextMajor`, and SwiftPM does not special-case `0.x` — so `from: "0.7.0"` would accept every future 0.x release including breaking ones.
 
